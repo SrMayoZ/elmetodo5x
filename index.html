@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creador Exponencial - El Método 5x</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+
+        :root {
+            --primary-color: #0D0D0D; 
+            --secondary-color: #F2F2F2;
+            --accent-color: #00FF7F; /* Verde Exponencial */
+            --text-color: #E0E0E0;
+            --dark-text-color: #333;
+            --font-family: 'Montserrat', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-family); background-color: var(--primary-color); color: var(--text-color); line-height: 1.6; }
+        section { padding: 80px 20px; text-align: center; }
+        h1, h2, h3 { font-weight: 900; margin-bottom: 20px; }
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+        p { font-size: 1.1rem; max-width: 800px; margin: 0 auto 20px auto; }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .cta-button { display: inline-block; background-color: var(--accent-color); color: var(--primary-color); padding: 15px 35px; font-size: 1.2rem; font-weight: 700; text-decoration: none; border-radius: 50px; transition: transform 0.3s ease, box-shadow 0.3s ease; text-transform: uppercase; border: none; cursor: pointer; }
+        .cta-button:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--accent-color); }
+
+        .hero { background: linear-gradient(160deg, #1a1a1a 0%, #0D0D0D 100%); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #FFF; text-align: center; }
+        .hero h1 { text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero h3 { font-weight: 400; font-size: 1.5rem; max-width: 700px; margin: 0 auto 30px auto; }
+        
+        .problem { background-color: #1a1a1a; }
+        .problem-list { list-style: none; max-width: 600px; margin: 40px auto 0 auto; text-align: left; }
+        .problem-list li { font-size: 1.2rem; margin-bottom: 20px; display: flex; align-items: center; }
+        .problem-list li::before { content: '❌'; font-size: 1.5rem; margin-right: 15px; }
+
+        .solution { background-color: var(--secondary-color); color: var(--dark-text-color); }
+        .solution-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 50px; }
+        .solution-item { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .solution-item h3 { color: var(--accent-color); font-size: 1.5rem; }
+        .solution-item h3::before { content: '✅'; margin-right: 10px; }
+
+        .testimonials { background-color: #1a1a1a; }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 50px; }
+        .testimonial-card { background-color: #252525; padding: 30px; border-radius: 10px; border-left: 5px solid var(--accent-color); text-align: left;}
+        .testimonial-card p { font-style: italic; margin-bottom: 20px; font-size: 1.2rem; }
+        .testimonial-card p::before { content: '“'; font-size: 3rem; color: var(--accent-color); font-weight: 900; line-height: 0; vertical-align: -0.4em; margin-right: 5px;}
+        .author-info strong { display: block; color: #FFF; }
+        .author-info span { font-size: 0.9rem; opacity: 0.7; }
+
+        .offer { background-color: var(--secondary-color); color: var(--dark-text-color); }
+        .offer-box {
+            background: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 40px auto 0 auto;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 10px 40px rgba(0, 255, 127, 0.2);
+        }
+        .offer-box .value { text-decoration: line-through; opacity: 0.7; font-size: 1.5rem; }
+        .offer-box .price { font-size: 3.5rem; font-weight: 900; color: var(--primary-color); margin: 10px 0; }
+        .offer-box ul { list-style: none; margin: 30px 0; text-align: left; padding: 0;}
+        .offer-box ul li { margin-bottom: 15px; }
+        .offer-box ul li::before { content: '✅'; margin-right: 10px; color: var(--accent-color); }
+        #countdown-timer {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #d9534f; /* Rojo de urgencia */
+            margin-bottom: 20px;
+        }
+
+        .guarantee-box {
+            border: 2px dashed #999;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        footer { background-color: #000; padding: 60px 20px; text-align: center; }
+        footer p { max-width: 600px; margin: 0 auto 30px auto; }
+        @media (max-width: 768px) { h1 { font-size: 2.5rem; } h2 { font-size: 2rem; } }
+
+        #formulario {
+            background-color: var(--secondary-color);
+            color: var(--dark-text-color);
+        }
+        .iframe-container {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 580px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="container">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto 20px auto;">
+                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="#00FF7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 2V22" stroke="#00FF7F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h1>Método 5x</h1>
+            <h3>Descubre el sistema de IA que te permite crear el contenido de una semana para 5 redes sociales en menos de 30 minutos.</h3>
+            <a href="#formulario" class="cta-button">QUIERO LA GUÍA GRATUITA</a>
+        </div>
+    </section>
+
+    <section class="problem">
+        <div class="container">
+            <h2>Si esto te suena familiar, estás perdiendo tiempo y dinero.</h2>
+            <ul class="problem-list">
+                <li>La página en blanco es tu peor enemigo. Pasas horas esperando que la inspiración llegue.</li>
+                <li>Publicas sin consistencia. Empiezas con fuerza, pero el agobio te hace abandonar.</li>
+                <li>Sientes que la IA es demasiado complicada y no sabes cómo obtener resultados que no suenen a robot.</li>
+                <li>Tu contenido no genera interacción. Inviertes tiempo en posts que pasan desapercibidos.</li>
+                <li>Estás al borde del burnout. La presión de "tener que crear" está acabando con tu pasión.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="solution">
+        <div class="container">
+            <h2>Imagina esto: Un Sistema que Piensa y Crea Contigo.</h2>
+            <p>El <strong>Método 5x</strong> no es otro ebook con trucos. Es un <strong>flujo de trabajo completo y probado</strong> que transforma la Inteligencia Artificial en tu socio creativo personal. Te convertiremos en un <strong>arquitecto de sistemas de contenido.</strong></p>
+            <div class="solution-grid">
+                <div class="solution-item"><h3>Claridad Absoluta</h3><p>Un mapa exacto para ir de la idea a la publicación sin perderte en el camino.</p></div>
+                <div class="solution-item"><h3>Velocidad Exponencial</h3><p>Reduce tu tiempo de creación hasta en un 90% y dedícalo a hacer crecer tu negocio.</p></div>
+                <div class="solution-item"><h3>Calidad Superior</h3><p>Crea contenido que conecta, resuena con tu audiencia y mantiene tu voz auténtica.</p></div>
+                <div class="solution-item"><h3>Consistencia Imparable</h3><p>Publica contenido de alto valor todos los días, de forma sistemática y sin esfuerzo.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="formulario">
+        <div class="container">
+            <h2>Descarga tu Guía Gratuita Ahora</h2>
+            <p style="color: #333;">Recibe los 5 prompts de IA para vencer el bloqueo creativo al instante y empieza a crear contenido de forma exponencial.</p>
+            <div class="iframe-container">
+                <iframe width="540" height="370" src="https://f6e0b9a6.sibforms.com/serve/MUIFAGxoBZhKYP2SKilzMYobIyo8hoAsjtiDiUFRNptFSBuEZ76YKIMGlidrwaDDqP3gwBJiY3Mh0xt-A03foaGswPsyWguwfGkItgChTVh5VuE3tthwrwFxGinQYwl4U0wsN8Aj8DefVpr46Cht_5-7baNNUkR-_pzlncGgfC7ca4bowbwxHRbHM1q_N9mxp7YH4IwCZdzX-rnS" frameborder="0" scrolling="no" allowfullscreen style="display: block; margin-left: auto; margin-right: auto; max-width: 100%; border-radius: 15px;"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2>Lo que dicen nuestros creadores</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>Estaba a punto de contratar un community manager por $500 USD al mes. El Método 5x me dio mejores resultados por una fracción del costo...</p>
+                    <div class="author-info"><strong>Sofía L.</strong><span>Coach de Negocios</span></div>
+                </div>
+                <div class="testimonial-card">
+                    <p>El 'toque humano' del paso 4 es la clave. Mi engagement ha subido un 200% porque mi voz sigue siendo auténtica...</p>
+                    <div class="author-info"><strong>Javier M.</strong><span>Creador de Contenido Fitness</span></div>
+                </div>
+                <div class="testimonial-card">
+                    <p>Tenía cero experiencia con IA... Pasé de publicar una vez por semana a tener contenido para todo el mes en una tarde.</p>
+                    <div class="author-info"><strong>Andrea G.</strong><span>Emprendedora E-commerce</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="offer" id="offer">
+        <div class="container">
+            <h2>Oferta de Lanzamiento</h2>
+            <p>El precio final de este sistema será de $29.99 USD. Pero por tiempo limitado, puedes acceder a todo por un único pago.</p>
+            <div id="countdown-timer"></div>
+            
+            <div class="offer-box">
+                <h3>Paquete Completo "Método 5x"</h3>
+                <p class="value">$29.99 USD</p>
+                <div class="price">$9.99 <span style="font-size: 1.5rem; color: #555;">USD</span></div>
+                <p>Accede ahora y obtén todo lo que necesitas para convertirte en un arquitecto de contenido:</p>
+                <ul>
+                    <li>La Guía Principal "El Método 5x" (PDF)</li>
+                    <li>Manual Avanzado de Ingeniería de Prompts</li>
+                    <li>Listado Curado de Herramientas de IA (Edición 2025)</li>
+                    <li>Capítulo Extra de Monetización y Escalabilidad</li>
+                </ul>
+                <a href="https://metodo5x.gumroad.com/l/metodo5x?wanted=true" class="cta-button">OBTENER ACCESO INMEDIATO POR $9.99</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="guarantee">
+        <div class="container">
+            <div class="guarantee-box">
+                <h2>Tu Inversión 100% Libre de Riesgo</h2>
+                <p style="color: #eee;">Estoy tan seguro de que este sistema transformará tu productividad que te ofrezco una garantía de satisfacción total de 14 días. Si aplicas el método y no sientes que ha revolucionado tu forma de crear contenido, simplemente envíame un correo y te devolveré el 100% de tu dinero. Sin preguntas, sin complicaciones.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2>¿Listo para dejar de ser un esclavo del contenido?</h2>
+            <p>Toma el control con un sistema que te devuelve tu tiempo y te posiciona como una autoridad. La elección es tuya.</p>
+            <a href="#offer" class="cta-button">SÍ, QUIERO EL MÉTODO 5X AHORA</a>
+        </div>
+    </footer>
+
+    <script>
+        // --- SCRIPT PARA EL CONTADOR REGRESIVO ---
+        function startCountdown() {
+            // Establecer la duración del contador (24 horas)
+            const countdownDuration = 24 * 60 * 60 * 1000;
+            
+            // Obtener el tiempo de finalización. Si no existe en el almacenamiento local, se crea uno nuevo.
+            let endTime = localStorage.getItem('countdownEndTime');
+            if (!endTime || new Date().getTime() > endTime) {
+                endTime = new Date().getTime() + countdownDuration;
+                localStorage.setItem('countdownEndTime', endTime);
+            }
+
+            const countdownElement = document.getElementById('countdown-timer');
+
+            const interval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = endTime - now;
+
+                if (distance < 0) {
+                    // Si el tiempo se acaba, reinicia el contador para el próximo visitante (o el mismo si recarga)
+                    localStorage.removeItem('countdownEndTime');
+                    clearInterval(interval);
+                    startCountdown(); // Llama a la función de nuevo para reiniciar
+                    return;
+                }
+
+                // Cálculos de tiempo
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Formatear los números para que siempre tengan dos dígitos
+                const formattedHours = hours < 10 ? '0' + hours : hours;
+                const formattedMinutes = minutes < 10 ? '0' + minutes : minutes;
+                const formattedSeconds = seconds < 10 ? '0' + seconds : seconds;
+
+                // Mostrar el resultado
+                countdownElement.innerHTML = `La oferta termina en: ${formattedHours}:${formattedMinutes}:${formattedSeconds}`;
+            }, 1000);
+        }
+
+        // Iniciar el contador cuando la página se cargue
+        document.addEventListener('DOMContentLoaded', startCountdown);
+    </script>
+
+</body>
+</html>
